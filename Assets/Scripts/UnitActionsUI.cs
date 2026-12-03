@@ -7,6 +7,7 @@ public class UnitActionUI : MonoBehaviour
     [Header("Managers")]
     public UnitSelectionManager selectionManager;
     public TurnManager turnManager;
+    public GameManager gameManager;
 
     [Header("Panels")]
     public GameObject unitInfoPanel;
@@ -45,14 +46,22 @@ public class UnitActionUI : MonoBehaviour
 
     public void ShowUnit(UnitToken unit)
     {
-        if (unit == null)
+        if (unit == null || unit.unitData == null)
         {
-            HideUnitUI();
             return;
         }
 
+        UnitData data = unit.unitData;
         unitInfoPanel.SetActive(true);
-        unitActionPanel.SetActive(true);
+
+        if (gameManager.currentPhase == GamePhase.Playing)
+        {
+            unitActionPanel.SetActive(true);
+        }
+        else 
+        {
+            unitActionPanel.SetActive(false);
+        }
 
         showingBack = false;
         frontPanel.SetActive(true);

@@ -16,6 +16,7 @@ MonoBehaviour:
   faction: 0
   tier: 3
   unitPortrait: {fileID: 6830740562461041563, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
+  unitTokenSprite: {fileID: -413979109829272177, guid: 8a6694bf52dc6d74a8953ed462fc97ec, type: 3}
   currentHealth: 0
   maxHealth: 13
   movementSpeed: 2

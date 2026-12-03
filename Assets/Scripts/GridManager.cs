@@ -131,4 +131,32 @@ public class GridManager : MonoBehaviour
 
         return attackCells;
     }
+
+    public List<GridCell> GetPlacementCells(PlayerID player)
+    {
+        List<GridCell> placementCells = new List<GridCell>();
+
+        int placementRow;
+
+        if (player == PlayerID.Player1)
+        {
+            placementRow = 0;
+        }
+        else
+        {
+            placementRow = gridHeight - 1;
+        }
+
+        for (int x = 0; x < gridWidth; x++)
+        {
+            GridCell cell = cells[x, placementRow];
+
+            if (cell.occupyingUnit == null)
+            {
+                placementCells.Add(cell);
+            }
+        }
+
+        return placementCells;
+    }
 }

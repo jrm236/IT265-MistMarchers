@@ -16,9 +16,18 @@ public class TurnManager : MonoBehaviour
 
     [Header("Managers")]
     public UnitSelectionManager unitSelectionManager;
+    public GameManager gameManager;
 
     private void Start()
     {
+        currentActionPoints = 0;
+    }
+
+    public void BeginGame()
+    {
+        currentPlayer = PlayerID.Player1;
+        turnNumber = 1;
+
         startTurn();
     }
 
@@ -55,6 +64,11 @@ public class TurnManager : MonoBehaviour
 
     public void EndTurn()
     {
+        if (gameManager != null && gameManager.currentPhase != GamePhase.Playing)
+        {
+            return;
+        }
+
         if (unitSelectionManager != null)
         {
             unitSelectionManager.ClearSelection();

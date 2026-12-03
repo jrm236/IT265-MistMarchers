@@ -31,6 +31,7 @@ public class UnitData : ScriptableObject
 
     [Header("Visuals")]
     public Sprite unitPortrait;
+    public Sprite unitTokenSprite;
 
     [Header("Stats")]
     public int currentHealth;

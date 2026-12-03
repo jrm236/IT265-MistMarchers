@@ -5,6 +5,8 @@ public class UnitSelectionManager : MonoBehaviour
     [Header("Managers")]
     public TurnManager turnManager;
     public UnitActionUI unitActionUI;
+    public PlacementManager placementManager;
+    public GameManager gameManager;
 
     [Header("Selection")]
     public UnitToken selectedUnit;
@@ -19,10 +21,19 @@ public class UnitSelectionManager : MonoBehaviour
             return;
         }
 
-        if (!turnManager.IsPlayerTurn(unit.owner))
+        if (gameManager.currentPhase == GamePhase.Placement)
         {
-            Debug.Log("You do not own this unit.");
-            return;
+            if (unit.owner != placementManager.placementPlayer)
+            {
+                return;
+            }
+        }
+        else if (gameManager.currentPhase == GamePhase.Playing)
+        {
+            if (!turnManager.IsPlayerTurn(unit.owner))
+            {
+                return;
+            }
         }
 
         if (selectedUnit == unit)

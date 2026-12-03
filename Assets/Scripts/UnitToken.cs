@@ -44,6 +44,21 @@ public class UnitToken : MonoBehaviour
         mainCamera = Camera.main;
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        if (turnManager == null)
+        {
+            turnManager = FindFirstObjectByType<TurnManager>();
+        }
+
+        if (gridManager == null)
+        {
+            gridManager = FindFirstObjectByType<GridManager>();
+        }
+
+        if (unitSelectionManager == null)
+        {
+            unitSelectionManager = FindFirstObjectByType<UnitSelectionManager>();
+        }
+
         if (unitData == null) 
         {
             Debug.LogError(gameObject.name + "Unit data is not assigned.");
@@ -62,7 +77,16 @@ public class UnitToken : MonoBehaviour
         }
         
         currentHealth = unitData.maxHealth;
-        SnapToStartingCell();
+
+        if (currentCell == null)
+        {
+            SnapToStartingCell(); 
+        }
+        else
+        {
+            currentCell.occupyingUnit = this;
+            transform.position = currentCell.transform.position + visualOffset;
+        }
 
         Debug.Log("Unit Loaded: " + unitData.unitName);
         Debug.Log("HP: " + currentHealth);
