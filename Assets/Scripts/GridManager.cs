@@ -132,6 +132,64 @@ public class GridManager : MonoBehaviour
         return attackCells;
     }
 
+    public bool HasLineOfSight(GridCell startCell, GridCell targetCell)
+    {
+        Vector2Int start = startCell.gridPosition;
+        Vector2Int target = targetCell.gridPosition;
+
+        int x = start.x;
+        int y = start.y;
+        int xDir = 0;
+        int yDir = 0;
+
+        if (target.x > start.x)
+        {
+            xDir = 1;
+        }
+        else if (target.x < start.x)
+        {
+            xDir = -1;
+        }
+
+        if (target.y > start.y)
+        {
+            yDir = 1;
+        }
+        else if (target.y < start.y)
+        {
+            yDir = -1;
+        }
+
+        while (x != target.x ||y != target.y)
+        {
+            if (x != target.x)
+            {
+                x += xDir;
+            }
+
+            if (y != target.y)
+            {
+                y += yDir;
+            }
+
+            Vector2Int currentPosition = new Vector2Int(x, y);
+
+            if (currentPosition == target)
+            {
+                break;
+            }
+
+            GridCell currentCell = GetCell(currentPosition);
+
+            if (currentCell != null && currentCell.occupyingTerrain != null && currentCell.occupyingTerrain.terrainData.blocksAttack)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public List<GridCell> GetPlacementCells(PlayerID player)
     {
         List<GridCell> placementCells = new List<GridCell>();
@@ -151,7 +209,7 @@ public class GridManager : MonoBehaviour
         {
             GridCell cell = cells[x, placementRow];
 
-            if (cell.occupyingUnit == null)
+            if (cell.occupyingUnit == null && cell.isWalkable)
             {
                 placementCells.Add(cell);
             }

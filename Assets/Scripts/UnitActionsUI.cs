@@ -12,6 +12,7 @@ public class UnitActionUI : MonoBehaviour
     [Header("Panels")]
     public GameObject unitInfoPanel;
     public GameObject unitActionPanel;
+    public ActionPoints actionPoints;
 
     [Header("Unit Card")]
     public GameObject frontPanel;
@@ -57,6 +58,11 @@ public class UnitActionUI : MonoBehaviour
         if (gameManager.currentPhase == GamePhase.Playing)
         {
             unitActionPanel.SetActive(true);
+
+            if (actionPoints != null)
+            {
+                actionPoints.MoveToActionMenu();
+            }
         }
         else 
         {
@@ -105,6 +111,11 @@ public class UnitActionUI : MonoBehaviour
     {
         unitInfoPanel.SetActive(false);
         unitActionPanel.SetActive(false);
+
+        if (actionPoints != null)
+        {
+            actionPoints.MoveToEndTurnButton();
+        }
     }
 
     public void HidePanel()

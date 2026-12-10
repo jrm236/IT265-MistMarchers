@@ -9,6 +9,7 @@ public class TurnManager : MonoBehaviour
     [Header("Action Points Data")]
     public int currentActionPoints;
     public int maxActionPoints = 3;
+    public ActionPoints actionPoints;
 
     [Header("Turn Info")]
     public int turnNumber = 1;
@@ -35,6 +36,11 @@ public class TurnManager : MonoBehaviour
     {
         currentActionPoints = maxActionPoints;
 
+        if (actionPoints != null)
+        {
+            actionPoints.ShowAP();
+        }
+
         Debug.Log(currentPlayer + " turn started. AP: " + currentActionPoints);
     }
 
@@ -57,6 +63,12 @@ public class TurnManager : MonoBehaviour
         }
 
         currentActionPoints -= amount;
+
+        if (actionPoints != null)
+        {
+            actionPoints.UpdateAP();
+        }
+
         Debug.Log(currentPlayer + " spent " + amount + " AP. There is: " + currentActionPoints + " AP remaining.");
 
         return true;

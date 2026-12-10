@@ -379,11 +379,16 @@ public class UnitToken : MonoBehaviour
         }
 
         attackEnabled = true;
-        attackableCells = gridManager.GetAttackableCells(currentCell, unitData.attackRange);
+        List<GridCell> cellsInRange = gridManager.GetAttackableCells(currentCell, unitData.attackRange);
+        attackableCells.Clear();
 
-        foreach (GridCell cell in attackableCells)
+        foreach (GridCell cell in cellsInRange)
         {
-            cell.GridHighlight(new Color(1f, 0.55f, 0.25f));
+            if (gridManager.HasLineOfSight(currentCell, cell))
+            {
+                attackableCells.Add(cell);
+                cell.GridHighlight(new Color(1f, 0.55f, 0.25f));
+            }
         }
 
         if (movementEnabled)
@@ -421,6 +426,11 @@ public class UnitToken : MonoBehaviour
         }
 
         if (!attackableCells.Contains(targetUnit.currentCell))
+        {
+            return false;
+        }
+
+        if (!gridManager.HasLineOfSight(currentCell, targetUnit.currentCell))
         {
             return false;
         }

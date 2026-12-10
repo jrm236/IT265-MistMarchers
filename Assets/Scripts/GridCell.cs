@@ -5,6 +5,7 @@ public class GridCell : MonoBehaviour
     public Vector2Int gridPosition;
     public bool isWalkable = true;
     public UnitToken occupyingUnit;
+    public TerrainToken occupyingTerrain;
 
     private SpriteRenderer spriteRenderer;
     private Color defaultColor;
