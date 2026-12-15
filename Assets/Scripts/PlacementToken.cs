@@ -5,7 +5,6 @@ public class PlacementToken : MonoBehaviour
 {
     [Header("Unit Data")]
     public UnitData unitData;
-    public GameObject unitPrefab;
 
     [Header("Owner")]
     public PlayerID owner;
@@ -160,14 +159,14 @@ public class PlacementToken : MonoBehaviour
 
     private void PlaceUnit(GridCell targetCell)
     {
-         if (unitPrefab == null)
+         if (unitData == null || unitData.unitPrefab == null)
         {
             Debug.LogError(unitData.unitName + " has no unit prefab assigned.");
             ReturnToHand();
             return;
         }
 
-        GameObject newUnitObject = Instantiate(unitPrefab, targetCell.transform.position, Quaternion.identity);
+        GameObject newUnitObject = Instantiate(unitData.unitPrefab, targetCell.transform.position, Quaternion.identity);
         UnitToken newUnit = newUnitObject.GetComponent<UnitToken>();
 
         if (newUnit == null)
@@ -192,5 +191,15 @@ public class PlacementToken : MonoBehaviour
         placementManager.RefreshHand();
 
         Debug.Log(unitData.unitName + " placed at " + targetCell.gridPosition);
+    }
+
+    public void RefreshTokenVisual()
+    {
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (spriteRenderer != null && unitData != null)
+        {
+            spriteRenderer.sprite = unitData.unitTokenSprite;
+        }
     }
 }

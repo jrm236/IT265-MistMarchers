@@ -19,10 +19,14 @@ public class PlacementManager : MonoBehaviour
     public GameObject player2Hand;
     public HandLayout handLayout;
 
-    [Header("Button Text")]
+    public PlacementToken[] player1Tokens;
+    public PlacementToken[] player2Tokens;
+
+    [Header("UI")]
+    public TurnPhaseUI turnPhaseUI;
     public TMP_Text endTurnButtonText;
 
-    public void Start()
+    public void BeginPlacement()
     {
         StartPlayer1Placement();
     }
@@ -87,6 +91,11 @@ public class PlacementManager : MonoBehaviour
             endTurnButtonText.text = "Ready";
         }
 
+        if (turnPhaseUI != null)
+        {
+            turnPhaseUI.UpdatePhaseText();
+        }
+
     }
 
     private void StartPlayer2Placement()
@@ -103,6 +112,11 @@ public class PlacementManager : MonoBehaviour
         player2Hand.SetActive(true);
 
         handLayout.ShowPlayerHand(PlayerID.Player2);
+
+        if (turnPhaseUI != null)
+        {
+            turnPhaseUI.UpdatePhaseText();
+        }
     }
 
     private void FinishPlacement()
@@ -129,4 +143,34 @@ public class PlacementManager : MonoBehaviour
 
         gameManager.StartGame();
     }
+
+    public void SetupPlayerFactions(FactionRosterData player1Faction, FactionRosterData player2Faction)
+    {
+
+        Debug.Log("P1 selected: " + player1Faction.factionName);
+        Debug.Log("P2 selected: " + player2Faction.factionName);
+        SetupFactionTokens(player1Tokens, player1Faction, PlayerID.Player1);
+        SetupFactionTokens(player2Tokens, player2Faction, PlayerID.Player2);
+    }
+
+    private void SetupFactionTokens(PlacementToken[] tokens, FactionRosterData faction, PlayerID owner)
+    {
+        if (tokens.Length < 3)
+        {
+            return;
+        }
+
+        tokens[0].unitData = faction.tier1Unit;
+        tokens[1].unitData = faction.tier2Unit;
+        tokens[2].unitData = faction.tier3Unit;
+
+        for (int i = 0; i < tokens.Length; i++)
+        {
+            tokens[i].owner = owner;
+            tokens[i].RefreshTokenVisual();
+
+            Debug.Log(owner + " token " + i + " changed to " + tokens[i].unitData.unitName);
+        }
+    }
+
 }

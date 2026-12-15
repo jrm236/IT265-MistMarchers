@@ -6,10 +6,14 @@ public class TurnManager : MonoBehaviour
     [Header("Current Turn Data")]
     public PlayerID currentPlayer = PlayerID.Player1;
 
-    [Header("Action Points Data")]
+    [Header("Action Points Data / Faction Points")]
     public int currentActionPoints;
     public int maxActionPoints = 3;
     public ActionPoints actionPoints;
+
+    public int player1FactionPoints = 3;
+    public int player2FactionPoints = 3;
+    public bool factionAbilityUsedThisTurn = false;
 
     [Header("Turn Info")]
     public int turnNumber = 1;
@@ -18,6 +22,9 @@ public class TurnManager : MonoBehaviour
     [Header("Managers")]
     public UnitSelectionManager unitSelectionManager;
     public GameManager gameManager;
+
+    [Header("UI")]
+    public TurnPhaseUI turnPhaseUI;
 
     private void Start()
     {
@@ -35,13 +42,17 @@ public class TurnManager : MonoBehaviour
     private void startTurn()
     {
         currentActionPoints = maxActionPoints;
+        factionAbilityUsedThisTurn = false;
 
         if (actionPoints != null)
         {
             actionPoints.ShowAP();
         }
 
-        Debug.Log(currentPlayer + " turn started. AP: " + currentActionPoints);
+        if (turnPhaseUI != null)
+        {
+            turnPhaseUI.UpdatePhaseText();
+        }
     }
 
     public bool IsPlayerTurn(PlayerID player)
@@ -70,6 +81,47 @@ public class TurnManager : MonoBehaviour
         }
 
         Debug.Log(currentPlayer + " spent " + amount + " AP. There is: " + currentActionPoints + " AP remaining.");
+
+        return true;
+    }
+
+    public int GetCurrentFactionPoints()
+    {
+        if (currentPlayer == PlayerID.Player1)
+        {
+            return player1FactionPoints;
+        }
+
+        return player2FactionPoints;
+    }
+
+    public bool CanUseFactionAbility()
+    {
+        if (factionAbilityUsedThisTurn)
+        {
+            return false;
+        }
+
+        return GetCurrentFactionPoints() > 0;
+    }
+
+    public bool SpendFactionPoint()
+    {
+        if (!CanUseFactionAbility())
+        {
+            return false;
+        }
+
+        if (currentPlayer == PlayerID.Player1)
+        {
+            player1FactionPoints--;
+        }
+        else
+        {
+            player2FactionPoints--;
+        }
+
+        factionAbilityUsedThisTurn = true;
 
         return true;
     }

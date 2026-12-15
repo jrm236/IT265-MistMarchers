@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bab0a092e75dee84f8388f1a02ad246d, type: 3}
+  m_Name: FungalCrusaders
+  m_EditorClassIdentifier: 
+  factionName: Fungal Crusaders
+  faction: 0
+  factionIcon: {fileID: 6830740562461041563, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
+  factionDescription: Focusing on durability and sustain, the Fungal Crusaders utilize
+    spores to heal their wounds and protect themselves from oncoming attacks.
+  tier1Unit: {fileID: 11400000, guid: ebfccd8269e824249a10d6660acec3c0, type: 2}
+  tier2Unit: {fileID: 11400000, guid: f6bd0ae8c53de42439009a2eb0a2198d, type: 2}
+  tier3Unit: {fileID: 11400000, guid: 10fd284f0e49dc243ad5a297c8d7d9ae, type: 2}

@@ -6,6 +6,7 @@ public enum UnitState
     UnitSelected,
     UnitActivated,
     UnitMoving,
-    UnitAttacking
+    UnitAttacking,
+    UnitFactionAbility
 }
 

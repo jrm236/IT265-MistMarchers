@@ -37,6 +37,9 @@ public class UnitActionUI : MonoBehaviour
     public GameObject attackButton;
     public GameObject moveButton;
     public GameObject abilityButton;
+    public TMP_Text attackButtonText;
+    public TMP_Text moveButtonText;
+    public TMP_Text factionAbilityButtonText;
 
     private bool showingBack = false;
 
@@ -97,7 +100,9 @@ public class UnitActionUI : MonoBehaviour
 
         unitPassiveDescriptionText.text = unit.unitData.passiveDescription;
 
+        UpdateActionButtonText();
         UpdateActionButtons(unit);
+        UpdateFactionAbilityButton();
     }
 
     public void FlipUnitCard()
@@ -123,6 +128,34 @@ public class UnitActionUI : MonoBehaviour
         unitActionPanel.SetActive(false);
     }
 
+    
+    public void UpdateActionButtonText()
+    {
+        if (moveButtonText != null)
+        {
+            if (selectionManager.currentUnitState == UnitState.UnitMoving)
+            {
+                moveButtonText.text = "Back";
+            }
+            else
+            {
+                moveButtonText.text = "Move";
+            }
+        }
+
+        if (attackButtonText != null)
+        {
+            if (selectionManager.currentUnitState == UnitState.UnitAttacking)
+            {
+                attackButtonText.text = "Back";
+            }
+            else
+            {
+                attackButtonText.text = "Attack";
+            }
+        }
+    }
+
     public void MoveSelectedUnit()
     {
         UnitToken unit = selectionManager.selectedUnit;
@@ -136,6 +169,7 @@ public class UnitActionUI : MonoBehaviour
         {
             unit.CancelUnitMovement();
             selectionManager.currentUnitState = UnitState.UnitSelected;
+            UpdateActionButtonText();
 
             return;
         }
@@ -143,6 +177,7 @@ public class UnitActionUI : MonoBehaviour
         if (selectionManager.currentUnitState == UnitState.UnitAttacking)
         {
             unit.CancelUnitAttack();
+            UpdateActionButtonText();
         }
 
         if (unit.hasMovedThisActivation)
@@ -160,6 +195,7 @@ public class UnitActionUI : MonoBehaviour
 
         selectionManager.currentUnitState = UnitState.UnitMoving;
         unit.BeginUnitMovement();
+        UpdateActionButtonText();
 
     }
 
@@ -188,6 +224,7 @@ public class UnitActionUI : MonoBehaviour
         {
             unit.CancelUnitAttack();
             selectionManager.currentUnitState = UnitState.UnitSelected;
+            UpdateActionButtonText();
 
             return;
         }
@@ -211,6 +248,44 @@ public class UnitActionUI : MonoBehaviour
 
         selectionManager.currentUnitState = UnitState.UnitAttacking;
         unit.BeginUnitAttack();
+        UpdateActionButtonText();
 
+    }
+
+    public void UpdateFactionAbilityButton()
+    {
+        if (factionAbilityButtonText == null || abilityButton== null || turnManager == null)
+        {
+            return;
+        }
+
+        Button factionButton = abilityButton.GetComponent<Button>();
+        int factionPoints = turnManager.GetCurrentFactionPoints();
+
+        if (selectionManager.currentUnitState == UnitState.UnitFactionAbility)
+        {
+            factionAbilityButtonText.text = "Back";      
+
+            if (factionButton != null)
+            {
+                factionButton.interactable = true;
+            }      
+
+            return;
+        }
+
+        factionAbilityButtonText.text = "Faction Ability (" + factionPoints + ")";
+
+        if (factionButton != null)
+        {
+            if (factionPoints <= 0 || turnManager.factionAbilityUsedThisTurn)
+            {
+                factionButton.interactable = false;
+            }
+            else
+            {
+                factionButton.interactable = true;
+            }
+        }
     }
 }

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b52348201ae84346b04cbaa849efa15, type: 3}
+  m_Name: Devil of The Mists
+  m_EditorClassIdentifier: 
+  unitName: Devil of the Mists
+  faction: 1
+  tier: 3
+  unitPortrait: {fileID: -4172302493639701881, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
+  unitTokenSprite: {fileID: -3394631429337270658, guid: cc1dd2756f1b1d74a95c5673002dbf6f, type: 3}
+  unitPrefab: {fileID: 5879346436678737558, guid: 2c2c799d0d2fe734fb6607b78fdb3a14, type: 3}
+  currentHealth: 14
+  maxHealth: 14
+  movementSpeed: 3
+  armorValue: 1
+  attackRange: 1
+  damageVisual: 1d6
+  damageDice: 6
+  damageBonus: 0
+  actionPointCost: 3
+  factionAbilityType: 2
+  passiveType: 0
+  passiveName: ~Swarm~
+  passiveDescription: Spend a faction point when an opposing unit is adjacent to
+    (2+) -Demonic Horde- units. Inflict a mark on the chosen unit to gain +1 to accuracy
+    and damage for the next attack against them. If only (1) -Demonic Horde- unit
+    remains, it may use Swarm without the adjacency requirement.

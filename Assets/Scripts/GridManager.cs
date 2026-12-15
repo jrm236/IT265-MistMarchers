@@ -217,4 +217,57 @@ public class GridManager : MonoBehaviour
 
         return placementCells;
     }
+
+    public List<GridCell> GetAdjacentCells(GridCell centerCell)
+    {
+        List<GridCell> adjacentCells = new List<GridCell>();
+
+        if (centerCell == null)
+        {
+            return adjacentCells;
+        }
+
+        Vector2Int position = centerCell.gridPosition;
+
+        Vector2Int[] directions = {new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1)};
+
+        foreach (Vector2Int direction in directions)
+        {
+            GridCell cell = GetCell(position + direction);
+
+            if (cell != null)
+            {
+                adjacentCells.Add(cell);
+            }
+        }
+
+        return adjacentCells;
+    }
+
+    public int CountFactionUnits(PlayerID player, UnitFaction faction)
+    {
+        int count = 0;
+
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                GridCell cell = cells[x, y];
+
+                if (cell.occupyingUnit == null)
+                {
+                    continue;
+                }
+
+                UnitToken unit = cell.occupyingUnit;
+
+                if (unit.owner == player && unit.unitData.faction == faction)
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
+    }
 }

@@ -14,13 +14,6 @@ public enum UnitTier
     Tier3 = 3
 }
 
-public enum FactionAbility
-{
-    Regeneration,
-    InvigoratingSpores,
-    Swarm
-}
-
 [CreateAssetMenu(fileName = "NewUnitData", menuName = "Unit Data")]
 public class UnitData : ScriptableObject
 {
@@ -32,6 +25,7 @@ public class UnitData : ScriptableObject
     [Header("Visuals")]
     public Sprite unitPortrait;
     public Sprite unitTokenSprite;
+    public GameObject unitPrefab;
 
     [Header("Stats")]
     public int currentHealth;
@@ -49,6 +43,8 @@ public class UnitData : ScriptableObject
     public int actionPointCost = 1;
 
     [Header("Abilities")]
+    public FactionAbilityType factionAbilityType;
+    public PassiveType passiveType;
     public string passiveName;
     
     [TextArea]

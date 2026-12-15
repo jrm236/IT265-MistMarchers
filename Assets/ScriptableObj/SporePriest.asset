@@ -17,6 +17,7 @@ MonoBehaviour:
   tier: 1
   unitPortrait: {fileID: 703773129046759172, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
   unitTokenSprite: {fileID: 900422279562993529, guid: d3c8a624d19ab4649b3954a8534a0765, type: 3}
+  unitPrefab: {fileID: 5801303401348927533, guid: cdbb195e8d57e7745bfb84404b4083d2, type: 3}
   currentHealth: 0
   maxHealth: 8
   movementSpeed: 2
@@ -26,6 +27,8 @@ MonoBehaviour:
   damageDice: 4
   damageBonus: 0
   actionPointCost: 1
+  factionAbilityType: 0
+  passiveType: 6
   passiveName: Sermon Of Renewal
   passiveDescription: When an adjacent allied unit is healed, it heals 1 additional
     hp.

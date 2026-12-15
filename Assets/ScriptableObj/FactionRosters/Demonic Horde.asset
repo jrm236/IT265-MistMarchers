@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bab0a092e75dee84f8388f1a02ad246d, type: 3}
+  m_Name: Demonic Horde
+  m_EditorClassIdentifier: 
+  factionName: Demonic Horde
+  faction: 1
+  factionIcon: {fileID: -4172302493639701881, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
+  factionDescription: Focusing mainly on aggression, the Demonic Horde gains a bonuse
+    to attack by surrounding enemies and can go into a last stand if one remains.
+  tier1Unit: {fileID: 11400000, guid: 685133d15cc9b2346a415e5f0d1baabd, type: 2}
+  tier2Unit: {fileID: 11400000, guid: aea98566210e096438404fc555b65056, type: 2}
+  tier3Unit: {fileID: 11400000, guid: 587c32bd3aa39e640bbdbea3b0dd0161, type: 2}

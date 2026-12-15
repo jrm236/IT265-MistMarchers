@@ -17,6 +17,7 @@ MonoBehaviour:
   tier: 3
   unitPortrait: {fileID: 6830740562461041563, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
   unitTokenSprite: {fileID: -413979109829272177, guid: 8a6694bf52dc6d74a8953ed462fc97ec, type: 3}
+  unitPrefab: {fileID: 7901727555943442668, guid: 0a5a8d6dd93614042b57a30f21c7feca, type: 3}
   currentHealth: 0
   maxHealth: 13
   movementSpeed: 2
@@ -26,6 +27,8 @@ MonoBehaviour:
   damageDice: 6
   damageBonus: 0
   actionPointCost: 3
+  factionAbilityType: 1
+  passiveType: 0
   passiveName: ~Regeneration~
-  passiveDescription: Spend a faction point to heal a selected owned unit by 1d4.
-    Additionally, reduce the next damage taken by 1.
+  passiveDescription: Spend a faction point to heal a selected -Fungal Crusaders-
+    unit by 1d4. Additionally, reduce the next damage taken by 1.

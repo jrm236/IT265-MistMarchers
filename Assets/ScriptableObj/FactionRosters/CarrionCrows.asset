@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bab0a092e75dee84f8388f1a02ad246d, type: 3}
+  m_Name: CarrionCrows
+  m_EditorClassIdentifier: 
+  factionName: Carrion Crows
+  faction: 2
+  factionIcon: {fileID: 2233868388930254824, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
+  factionDescription: Focusing on utility, the Carrion Crows can create different
+    types of fumes that can be used on either allies or enemies to inflict different
+    effects.
+  tier1Unit: {fileID: 11400000, guid: a5e73e85402f80045a867d9204cff038, type: 2}
+  tier2Unit: {fileID: 11400000, guid: 26c09e31cb4657245837805aadba9543, type: 2}
+  tier3Unit: {fileID: 11400000, guid: 4170b593936656c4e99cc62fe7f454b4, type: 2}

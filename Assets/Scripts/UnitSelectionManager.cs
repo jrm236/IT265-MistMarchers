@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class UnitSelectionManager : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class UnitSelectionManager : MonoBehaviour
 
     [Header("Unit States")]
     public UnitState currentUnitState = UnitState.None;
+
+    [Header("Faction Selection")]
+    private List<UnitToken> factionAbilityTargets = new List<UnitToken>();
 
     public void SelectUnit(UnitToken unit)
     {
@@ -67,6 +71,38 @@ public class UnitSelectionManager : MonoBehaviour
         }
 
         Debug.Log("Selected: " + selectedUnit.unitData.unitName);
+    }
+
+    public void TryUseFactionAbility(UnitToken targetUnit)
+    {
+        if (selectedUnit == null)
+        {
+            return;
+        }
+
+        if (targetUnit == null)
+        {
+            return;
+        }
+
+        if (currentUnitState != UnitState.UnitFactionAbility)
+        {
+            return;
+        }
+
+        if (!selectedUnit.CanUseFactionAbility(targetUnit))
+        {
+            return;
+        }
+
+        if (!turnManager.SpendFactionPoint())
+        {
+            return;
+        }
+
+        selectedUnit.UseFactionAbilityOn(targetUnit);
+        CancelFactionAbility();
+        RefreshUnitUI();
     }
 
     public void ClearSelection()
@@ -144,5 +180,92 @@ public class UnitSelectionManager : MonoBehaviour
         {
             unitActionUI.ShowUnit(selectedUnit);
         }
+    }
+
+    public void RefreshFactionAbilityTargets()
+    {
+        if (currentUnitState != UnitState.UnitFactionAbility)
+        {
+            return;
+        }
+
+        HighlightFactionAbilityTargets();
+    }
+
+    public void ToggleFactionAbility()
+    {
+        if (selectedUnit == null)
+        {
+            return;
+        }
+
+        if (currentUnitState == UnitState.UnitFactionAbility)
+        {
+            CancelFactionAbility();
+            return;
+        }
+
+        if (!turnManager.CanUseFactionAbility())
+        {
+            return;
+        }
+
+        selectedUnit.CancelUnitMovement();
+        selectedUnit.CancelUnitAttack();
+
+        currentUnitState = UnitState.UnitFactionAbility;
+        HighlightFactionAbilityTargets();
+
+        if (unitActionUI != null)
+        {
+            unitActionUI.UpdateFactionAbilityButton();
+        }
+    
+    }
+
+    public void CancelFactionAbility()
+    {
+        ClearFactionAbilityHighlights();
+        currentUnitState = UnitState.UnitSelected;
+        
+        if (unitActionUI != null)
+        {
+            unitActionUI.UpdateFactionAbilityButton();
+        }
+    }
+
+    private void HighlightFactionAbilityTargets()
+    {
+        ClearFactionAbilityHighlights();
+
+        UnitToken[] units = FindObjectsByType<UnitToken>(FindObjectsSortMode.None);
+
+        foreach (UnitToken unit in units)
+        {
+            if (unit == null)
+            {
+                continue;
+            }
+
+            if (selectedUnit.CanUseFactionAbility(unit))
+            {
+                factionAbilityTargets.Add(unit);
+
+                unit.SetFactionHighlight(true);
+            }
+        }
+    }
+
+    private void ClearFactionAbilityHighlights()
+    {
+        foreach (UnitToken unit in factionAbilityTargets)
+        {
+            if (unit != null)
+            {
+                unit.SetFactionHighlight(false);
+            }
+        }
+
+        factionAbilityTargets.Clear();
     }
 }

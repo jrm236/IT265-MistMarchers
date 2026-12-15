@@ -17,6 +17,7 @@ MonoBehaviour:
   tier: 1
   unitPortrait: {fileID: 8103368500994899187, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
   unitTokenSprite: {fileID: -3312634857166099796, guid: 9add82149eb4e6e4d872987ad67cc6d6, type: 3}
+  unitPrefab: {fileID: 5880392884184004472, guid: 3c6492fe1b8a1aa49a7d925b278713a8, type: 3}
   currentHealth: 0
   maxHealth: 7
   movementSpeed: 2
@@ -26,5 +27,7 @@ MonoBehaviour:
   damageDice: 4
   damageBonus: 0
   actionPointCost: 1
+  factionAbilityType: 0
+  passiveType: 2
   passiveName: Experimental Antidote
   passiveDescription: Damage taken from a single attack cannot exceed 4.

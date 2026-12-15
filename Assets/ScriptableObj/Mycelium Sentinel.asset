@@ -17,6 +17,7 @@ MonoBehaviour:
   tier: 2
   unitPortrait: {fileID: 3521636946835726007, guid: bfcc56cda58742a4e91f22808c8e5391, type: 3}
   unitTokenSprite: {fileID: 3809205598882142013, guid: 444d159957c724847bbb6f7f481d3169, type: 3}
+  unitPrefab: {fileID: 2112276233275611534, guid: aa5f7e7630446214bb600a86ae955177, type: 3}
   currentHealth: 0
   maxHealth: 12
   movementSpeed: 1
@@ -26,6 +27,8 @@ MonoBehaviour:
   damageDice: 4
   damageBonus: 1
   actionPointCost: 2
+  factionAbilityType: 0
+  passiveType: 5
   passiveName: Hold Position
   passiveDescription: If this unit ends it's turn adjacent to any terrain piece,
     reduce the next damage taken by 1.
